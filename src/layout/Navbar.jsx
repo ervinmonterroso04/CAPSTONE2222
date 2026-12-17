@@ -1,19 +1,33 @@
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
 
 import { useAuth } from "../auth/AuthContext";
 
 export default function Navbar() {
-  const { token, logout } = useAuth();
+  const { token, user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const onLogout = () => {
+    logout();
+    navigate("/");
+  };
+
   return (
     <header id="navbar">
       <NavLink id="brand" to="/">
-        <p>Frontend Template</p>
+        Forkful
       </NavLink>
       <nav>
         {token ? (
-          <button onClick={logout}>Log out</button>
+          <>
+            <NavLink to="/recipes/new">+ New recipe</NavLink>
+            {user && <NavLink to={`/users/${user.id}`}>@{user.username}</NavLink>}
+            <button onClick={onLogout}>Log out</button>
+          </>
         ) : (
-          <NavLink to="/login">Log in</NavLink>
+          <>
+            <NavLink to="/login">Log in</NavLink>
+            <NavLink to="/register">Sign up</NavLink>
+          </>
         )}
       </nav>
     </header>
